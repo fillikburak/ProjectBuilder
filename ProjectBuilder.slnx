@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/ProjectBuilder.Api/ProjectBuilder.Api.csproj" />
     <Project Path="src/ProjectBuilder.AppHost/ProjectBuilder.AppHost.csproj" />
+    <Project Path="src/ProjectBuilder.Contracts/ProjectBuilder.Contracts.csproj" />
     <Project Path="src/ProjectBuilder.ServiceDefaults/ProjectBuilder.ServiceDefaults.csproj" />
     <Project Path="src/ProjectBuilder.Web/ProjectBuilder.Web.csproj" />
   </Folder>

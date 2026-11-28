@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Shared request/response types for Api and Web. No dependencies on purpose. -->
+
+</Project>

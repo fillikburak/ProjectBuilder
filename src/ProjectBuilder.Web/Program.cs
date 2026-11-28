@@ -1,8 +1,13 @@
 using ProjectBuilder.Web.Components;
+using ProjectBuilder.Web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults(); // telemetry, health checks, service discovery, resilience
+
+// "api" is the resource name from the AppHost. "https+http" prefers HTTPS and falls back to HTTP.
+builder.Services.AddHttpClient<ProjectBuilderApiClient>(client =>
+    client.BaseAddress = new Uri("https+http://api"));
 
 // Add services to the container.
 builder.Services.AddRazorComponents()

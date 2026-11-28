@@ -6,6 +6,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ProjectBuilder.ServiceDefaults\ProjectBuilder.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\ProjectBuilder.Contracts\ProjectBuilder.Contracts.csproj" />
   </ItemGroup>
 
 </Project>

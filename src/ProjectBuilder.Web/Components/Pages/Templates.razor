@@ -1,0 +1,44 @@
+@page "/"
+@attribute [StreamRendering]
+@inject ProjectBuilderApiClient Api
+
+<PageTitle>Şablonlar · ProjectBuilder</PageTitle>
+
+<h1>Şablonlar</h1>
+<p class="text-body-secondary">Yeni bir proje başlatmak için bir şablon seç.</p>
+
+@if (_templates is null)
+{
+    <p><em>Yükleniyor...</em></p>
+}
+else if (_templates.Count == 0)
+{
+    <div class="alert alert-info">Henüz şablon yok.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 g-3">
+        @foreach (var template in _templates)
+        {
+            <div class="col">
+                <a class="card h-100 text-decoration-none" href="templates/@template.Key">
+                    <div class="card-body">
+                        <h2 class="card-title h5">@template.Name</h2>
+                        <p class="card-text text-body-secondary">@template.Description</p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <span class="badge text-bg-secondary">@template.StepCount adım</span>
+                        <code class="ms-2 small">@template.Key</code>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private IReadOnlyList<TemplateSummary>? _templates;
+
+    protected override async Task OnInitializedAsync() =>
+        _templates = await Api.GetTemplatesAsync();
+}
