@@ -2,17 +2,17 @@
 @attribute [StreamRendering]
 @inject ProjectBuilderApiClient Api
 
-<PageTitle>@(_template?.Name ?? "Şablon") · ProjectBuilder</PageTitle>
+<PageTitle>@(_template?.Name ?? L["Template"]) &middot; ProjectBuilder</PageTitle>
 
-<p><a href="">← Şablonlar</a></p>
+<p><a href="">&larr; @L["Templates"]</a></p>
 
 @if (_loading)
 {
-    <p><em>Yükleniyor...</em></p>
+    <p><em>@L["Loading..."]</em></p>
 }
 else if (_template is null)
 {
-    <div class="alert alert-warning">"@Key" adında bir şablon bulunamadı.</div>
+    <div class="alert alert-warning">@L["No template named \"{0}\" was found.", Key]</div>
 }
 else
 {

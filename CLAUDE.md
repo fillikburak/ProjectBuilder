@@ -45,7 +45,13 @@ dotnet ef migrations script --project src/ProjectBuilder.Api       # read the SQ
   ids, time from an injected `TimeProvider`. Domain types never leave the Api; Web only sees Contracts.
 - **Persistence:** one `IEntityTypeConfiguration<T>` per entity, explicit `ToTable("plural_name")`,
   enums stored as strings.
-- **UI text is Turkish; code, comments and identifiers are English.**
+- **Code is English and ASCII only**, string literals included (UI text, seed data, test data).
+  No Turkish characters in `.cs`, `.razor`, `.csproj`, `.json`, `.yml` or `.css` files.
+  `eng/check-ascii.sh` enforces this in CI; run it before committing.
+- **User-facing text is localized.** English is written in code (it is the default/fallback);
+  Turkish lives in `.tr.resx` files under `Resources/`. Web: `IStringLocalizer<SharedResource>`.
+  Api: built-in template texts are translated at read time from `Resources/BuiltInTemplates.tr.resx`
+  using the request's `Accept-Language`. Tests that need non-ASCII values use `\uXXXX` escapes.
 - Async everywhere; pass the `CancellationToken` into every EF/HTTP call (in tests:
   `TestContext.Current.CancellationToken`).
 
@@ -70,3 +76,11 @@ dotnet ef migrations script --project src/ProjectBuilder.Api       # read the SQ
 - `dotnet ef migrations script --no-build` right after `migrations add` shows a stale script.
 - Stopping Aspire abruptly can leave its Postgres container running; `docker rm -f` it
   (data lives in the `...postgres-data` volume).
+- Agent file-writing tools can decode a typed `Ç` into the real character `Ç`. After writing
+  escapes, run `eng/check-ascii.sh`; it catches this.
+- Run `eng/check-ascii.sh` with Git Bash. In PowerShell, `bash` may resolve to WSL instead.
+- `dotnet new` templates and some editors write a UTF-8 BOM; `.editorconfig` sets `charset = utf-8`
+  (no BOM) and the ASCII check flags any BOM that slips in.
+- Built-in template texts are synced from `BuiltInTemplates.cs` on every startup (texts only,
+  never commands or step count). Adding a step needs its Turkish keys in `TemplateTexts.tr.resx`;
+  `TemplateTranslationTests` fails otherwise.

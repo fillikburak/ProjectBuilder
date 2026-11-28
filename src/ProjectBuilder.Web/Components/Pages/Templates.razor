@@ -2,18 +2,18 @@
 @attribute [StreamRendering]
 @inject ProjectBuilderApiClient Api
 
-<PageTitle>Şablonlar · ProjectBuilder</PageTitle>
+<PageTitle>@L["Templates"] &middot; ProjectBuilder</PageTitle>
 
-<h1>Şablonlar</h1>
-<p class="text-body-secondary">Yeni bir proje başlatmak için bir şablon seç.</p>
+<h1>@L["Templates"]</h1>
+<p class="text-body-secondary">@L["Pick a template to start a new project."]</p>
 
 @if (_templates is null)
 {
-    <p><em>Yükleniyor...</em></p>
+    <p><em>@L["Loading..."]</em></p>
 }
 else if (_templates.Count == 0)
 {
-    <div class="alert alert-info">Henüz şablon yok.</div>
+    <div class="alert alert-info">@L["No templates yet."]</div>
 }
 else
 {
@@ -27,7 +27,7 @@ else
                         <p class="card-text text-body-secondary">@template.Description</p>
                     </div>
                     <div class="card-footer bg-transparent">
-                        <span class="badge text-bg-secondary">@template.StepCount adım</span>
+                        <span class="badge text-bg-secondary">@L["{0} steps", template.StepCount]</span>
                         <code class="ms-2 small">@template.Key</code>
                     </div>
                 </a>

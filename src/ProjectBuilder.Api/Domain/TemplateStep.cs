@@ -43,4 +43,11 @@ public sealed class TemplateStep
             Arguments = arguments?.Trim() ?? string.Empty,
         };
     }
+
+    internal void UpdateTexts(string title, string explanation)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(title);
+        Title = title.Trim();
+        Explanation = explanation?.Trim() ?? string.Empty;
+    }
 }

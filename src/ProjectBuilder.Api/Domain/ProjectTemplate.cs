@@ -44,4 +44,30 @@ public sealed class ProjectTemplate
         _steps.Add(step);
         return step;
     }
+
+    /// <summary>
+    /// Copies display texts (name, description, step titles and explanations) from another
+    /// definition of the same template, matching steps by order. Commands and the number of
+    /// steps are deliberately left alone: changing what a template runs is not a text fix.
+    /// </summary>
+    public void SyncTextsFrom(ProjectTemplate definition)
+    {
+        ArgumentNullException.ThrowIfNull(definition);
+        if (definition.Key != Key)
+        {
+            throw new ArgumentException($"Cannot sync '{Key}' from '{definition.Key}'.", nameof(definition));
+        }
+
+        Name = definition.Name;
+        Description = definition.Description;
+
+        foreach (var step in _steps)
+        {
+            var source = definition.Steps.FirstOrDefault(s => s.Order == step.Order);
+            if (source is not null)
+            {
+                step.UpdateTexts(source.Title, source.Explanation);
+            }
+        }
+    }
 }

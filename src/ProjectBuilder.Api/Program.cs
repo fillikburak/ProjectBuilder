@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using ProjectBuilder.Api;
 using ProjectBuilder.Api.Features.Templates;
 using ProjectBuilder.Api.Persistence;
 using ProjectBuilder.Api.Persistence.Seeding;
@@ -19,10 +20,21 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 
+// Translations live in Resources/*.resx; English (stored in the database) is the default.
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.AddTransient<TemplateTextLocalizer>();
+
 var app = builder.Build();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+
+// Picks the culture from the Accept-Language header the Web app sends.
+string[] cultures = ["en", "tr"];
+app.UseRequestLocalization(options => options
+    .SetDefaultCulture("en")
+    .AddSupportedCultures(cultures)
+    .AddSupportedUICultures(cultures));
 
 if (app.Environment.IsDevelopment())
 {

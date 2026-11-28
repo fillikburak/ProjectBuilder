@@ -37,4 +37,34 @@ public class ProjectTemplateTests
 
         Assert.ThrowsAny<ArgumentException>(() => template.AddStep(title, "", executable, ""));
     }
+
+    [Fact]
+    public void SyncTextsFrom_copies_texts_but_never_commands_or_step_count()
+    {
+        var stored = ProjectTemplate.Create("t", "Old name", "Old description");
+        stored.AddStep("Old title", "Old why", "dotnet", "build");
+
+        var definition = ProjectTemplate.Create("t", "New name", "New description");
+        definition.AddStep("New title", "New why", "git", "push --force");
+        definition.AddStep("Extra step", "", "dotnet", "test");
+
+        stored.SyncTextsFrom(definition);
+
+        Assert.Equal("New name", stored.Name);
+        Assert.Equal("New description", stored.Description);
+        var step = Assert.Single(stored.Steps);
+        Assert.Equal("New title", step.Title);
+        Assert.Equal("New why", step.Explanation);
+        Assert.Equal("dotnet", step.Executable);
+        Assert.Equal("build", step.Arguments);
+    }
+
+    [Fact]
+    public void SyncTextsFrom_rejects_a_different_template()
+    {
+        var stored = ProjectTemplate.Create("a", "A", "");
+        var other = ProjectTemplate.Create("b", "B", "");
+
+        Assert.Throws<ArgumentException>(() => stored.SyncTextsFrom(other));
+    }
 }

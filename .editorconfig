@@ -1,0 +1,16 @@
+root = true
+
+# UTF-8 without BOM, LF line endings, final newline: keeps files byte-identical across editors
+# and keeps eng/check-ascii.sh from flagging an invisible BOM.
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+
+[*.{json,yml,yaml,props,csproj,slnx,razor,css,js}]
+indent_size = 2
+
+[*.{cmd,bat}]
+end_of_line = crlf

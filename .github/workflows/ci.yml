@@ -13,6 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Code must be English/ASCII; user-facing text lives in .resx resources.
+      - name: Check code is ASCII only
+        run: bash eng/check-ascii.sh
+
       # Installs the SDK pinned in global.json, the same one used locally.
       - uses: actions/setup-dotnet@v4
         with:

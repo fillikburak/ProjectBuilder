@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Template: dotnet-aspire-blazor (English source: Persistence/Seeding/BuiltInTemplates.cs) -->
+  <data name="dotnet-aspire-blazor.name" xml:space="preserve">
+    <value>.NET 10 + Aspire + Blazor</value>
+  </data>
+  <data name="dotnet-aspire-blazor.description" xml:space="preserve">
+    <value>Minimal API, Blazor Server arayüzü ve PostgreSQL; Aspire ile birlikte çalışır.</value>
+  </data>
+
+  <data name="dotnet-aspire-blazor.step.1.title" xml:space="preserve">
+    <value>Ortam kontrolü</value>
+  </data>
+  <data name="dotnet-aspire-blazor.step.1.explanation" xml:space="preserve">
+    <value>Kurulu .NET SDK'larını listeler. Doğru SDK yoksa sonraki adımlar başarısız olur.</value>
+  </data>
+
+  <data name="dotnet-aspire-blazor.step.2.title" xml:space="preserve">
+    <value>Git deposu</value>
+  </data>
+  <data name="dotnet-aspire-blazor.step.2.explanation" xml:space="preserve">
+    <value>Her adımı ayrı bir commit olarak kaydedebilmek için git en başta başlatılır.</value>
+  </data>
+
+  <data name="dotnet-aspire-blazor.step.3.title" xml:space="preserve">
+    <value>Solution</value>
+  </data>
+  <data name="dotnet-aspire-blazor.step.3.explanation" xml:space="preserve">
+    <value>Tüm projeleri bir arada tutan solution dosyası (.slnx) oluşturulur.</value>
+  </data>
+
+  <data name="dotnet-aspire-blazor.step.4.title" xml:space="preserve">
+    <value>Aspire AppHost</value>
+  </data>
+  <data name="dotnet-aspire-blazor.step.4.explanation" xml:space="preserve">
+    <value>Uygulamanın tüm parçalarını (API, arayüz, veritabanı) birlikte başlatan orkestrasyon projesi.</value>
+  </data>
+
+  <data name="dotnet-aspire-blazor.step.5.title" xml:space="preserve">
+    <value>Service Defaults</value>
+  </data>
+  <data name="dotnet-aspire-blazor.step.5.explanation" xml:space="preserve">
+    <value>Loglama, izleme, health check ve hata toleransı için tüm servislerin paylaştığı ortak proje.</value>
+  </data>
+
+  <data name="dotnet-aspire-blazor.step.6.title" xml:space="preserve">
+    <value>API projesi</value>
+  </data>
+  <data name="dotnet-aspire-blazor.step.6.explanation" xml:space="preserve">
+    <value>İş mantığının ve veritabanı erişiminin bulunduğu Minimal API projesi.</value>
+  </data>
+
+  <data name="dotnet-aspire-blazor.step.7.title" xml:space="preserve">
+    <value>Blazor arayüzü</value>
+  </data>
+  <data name="dotnet-aspire-blazor.step.7.explanation" xml:space="preserve">
+    <value>Server interaktivite modunda Blazor uygulaması; tarayıcıyla canlı bağlantı kurar.</value>
+  </data>
+
+  <data name="dotnet-aspire-blazor.step.8.title" xml:space="preserve">
+    <value>Projeleri solution'a ekle</value>
+  </data>
+  <data name="dotnet-aspire-blazor.step.8.explanation" xml:space="preserve">
+    <value>Oluşturulan projeler solution'a eklenir, böylece tek komutla derlenebilir.</value>
+  </data>
+
+  <data name="dotnet-aspire-blazor.step.9.title" xml:space="preserve">
+    <value>İlk derleme</value>
+  </data>
+  <data name="dotnet-aspire-blazor.step.9.explanation" xml:space="preserve">
+    <value>Her şeyin hatasız derlendiğini doğrulayan kontrol noktası.</value>
+  </data>
+</root>

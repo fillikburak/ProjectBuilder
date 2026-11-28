@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using ProjectBuilder.Api.Tests.Infrastructure;
 using ProjectBuilder.Contracts;
@@ -32,6 +33,43 @@ public sealed class TemplateEndpointsTests(ApiFactory factory)
         Assert.Equal("dotnet --list-sdks", template.Steps[0].Command);
         Assert.Equal("dotnet build", template.Steps[^1].Command);
         Assert.All(template.Steps, s => Assert.False(string.IsNullOrWhiteSpace(s.Explanation)));
+    }
+
+    [Fact]
+    public async Task Get_without_a_language_returns_english()
+    {
+        var template = await _client.GetFromJsonAsync<TemplateDetail>($"/api/templates/{BuiltInKey}", Ct);
+
+        Assert.Equal("Check the environment", template!.Steps[0].Title);
+        Assert.Equal("Minimal API, Blazor Server UI and PostgreSQL, run together by Aspire.", template.Description);
+    }
+
+    [Fact]
+    public async Task Get_in_turkish_returns_translated_texts_and_unchanged_commands()
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"/api/templates/{BuiltInKey}");
+        request.Headers.AcceptLanguage.Add(new StringWithQualityHeaderValue("tr"));
+
+        var response = await _client.SendAsync(request, Ct);
+        var template = await response.Content.ReadFromJsonAsync<TemplateDetail>(Ct);
+
+        // "Ortam kontrolu" with u-umlaut, "Ilk derleme" with dotted capital I (escaped: source stays ASCII).
+        Assert.Equal("Ortam kontrol\u00FC", template!.Steps[0].Title);
+        Assert.Equal("\u0130lk derleme", template.Steps[^1].Title);
+        Assert.Equal("dotnet --list-sdks", template.Steps[0].Command);
+    }
+
+    [Fact]
+    public async Task List_in_turkish_translates_the_description()
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/api/templates");
+        request.Headers.AcceptLanguage.Add(new StringWithQualityHeaderValue("tr"));
+
+        var response = await _client.SendAsync(request, Ct);
+        var templates = await response.Content.ReadFromJsonAsync<List<TemplateSummary>>(Ct);
+
+        var builtIn = Assert.Single(templates!, t => t.Key == BuiltInKey);
+        Assert.StartsWith("Minimal API, Blazor Server aray\u00FCz\u00FC", builtIn.Description);
     }
 
     [Fact]

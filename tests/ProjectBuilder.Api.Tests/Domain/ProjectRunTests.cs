@@ -32,7 +32,7 @@ public class ProjectRunTests
     [InlineData("Shop.")]
     [InlineData("Shop..Api")]
     [InlineData("2Shop")]
-    [InlineData("Çarşı")]
+    [InlineData("\u00C7ar\u015F\u0131")] // non-ASCII letters; escaped so the source stays ASCII
     public void Unsafe_project_names_are_rejected(string name)
     {
         Assert.False(ProjectRun.IsValidProjectName(name));
