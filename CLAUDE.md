@@ -1,0 +1,72 @@
+# ProjectBuilder
+
+A local web tool that creates new software projects step by step, showing what each step
+does and why, and running the commands for you. It is also a learning/portfolio project:
+favour clear, idiomatic modern .NET over cleverness, and explain decisions in comments.
+
+## Stack
+- SDK 11 (pinned in `global.json`), **target framework `net10.0` (LTS)** for every project
+- ASP.NET Core Minimal API + Blazor Web App (Server interactivity)
+- EF Core 10 + PostgreSQL 18 (Npgsql), snake_case naming
+- Aspire 17 orchestrates Postgres, Api and Web locally (needs Docker)
+- xUnit v3 on Microsoft.Testing.Platform, Testcontainers for a real PostgreSQL in tests
+- Central package management: versions only in `Directory.Packages.props`
+
+## Layout
+```
+src/ProjectBuilder.AppHost          Aspire: postgres + "projectbuilder" db, api, web
+src/ProjectBuilder.ServiceDefaults  Telemetry, health checks, service discovery (shared)
+src/ProjectBuilder.Contracts        DTOs shared by Api and Web; no dependencies
+src/ProjectBuilder.Api
+  Domain/                           Entities with behaviour; no EF or HTTP types
+  Persistence/                      AppDbContext, Configurations/, Migrations/, Seeding/
+  Features/<Area>/<UseCase>.cs      One file per use case (vertical slice)
+src/ProjectBuilder.Web
+  Components/Pages/                 Blazor pages
+  Services/ProjectBuilderApiClient  Typed HttpClient for the Api ("https+http://api")
+tests/ProjectBuilder.Api.Tests      Domain/, Features/ (HTTP), Persistence/
+```
+
+## Commands
+```
+dotnet build
+dotnet test                                                        # needs Docker running
+dotnet run --project src/ProjectBuilder.AppHost --launch-profile http
+dotnet tool restore                                                # once, for dotnet-ef
+dotnet ef migrations add <Name> --project src/ProjectBuilder.Api --output-dir Persistence/Migrations
+dotnet ef migrations script --project src/ProjectBuilder.Api       # read the SQL before applying
+```
+
+## Conventions
+- **Vertical slices.** A use case is one static class with an `internal static Handle(...)`.
+  Handlers use `AppDbContext` directly (no repositories, no MediatR) and return `TypedResults`.
+- **Reads** use `AsNoTracking()` and project straight into Contracts DTOs.
+- **Domain:** private setters, static `Create` factories that enforce rules, `Guid.CreateVersion7()`
+  ids, time from an injected `TimeProvider`. Domain types never leave the Api; Web only sees Contracts.
+- **Persistence:** one `IEntityTypeConfiguration<T>` per entity, explicit `ToTable("plural_name")`,
+  enums stored as strings.
+- **UI text is Turkish; code, comments and identifiers are English.**
+- Async everywhere; pass the `CancellationToken` into every EF/HTTP call (in tests:
+  `TestContext.Current.CancellationToken`).
+
+## Security rules (this app runs commands on the user's machine)
+- Commands come **only** from templates defined on the server. Never add an endpoint or UI that
+  accepts a free-form command, executable or argument string.
+- User input that reaches a command (project name) must pass `ProjectRun.IsValidProjectName`.
+  Keep the injection tests in `ProjectRunTests` green; extend them when adding inputs.
+- The app is for localhost only: no external endpoints in the AppHost, no auth bypasses.
+
+## Rules for changes
+- New endpoint → HTTP tests for every result it can return.
+- Entity change → new migration in the same change; read its SQL first; never edit an applied migration.
+- Keep `dotnet build` at 0 warnings and `dotnet test` green. Check the test count, not just "passed".
+
+## Known traps in this repo
+- `dotnet new` (SDK 11) writes `net11.0` and other shared settings into new .csproj files.
+  Delete them so `Directory.Build.props` applies.
+- `dotnet sln add` can report success without saving. Check `ProjectBuilder.slnx` afterwards.
+- Don't pin `global.json` to SDK 10: Aspire's coordinated build then mixes SDKs and fails (MSB4216).
+- Aspire's EF Core component stays on 13.6.x (EF Core 10); 17.x requires .NET 11.
+- `dotnet ef migrations script --no-build` right after `migrations add` shows a stale script.
+- Stopping Aspire abruptly can leave its Postgres container running; `docker rm -f` it
+  (data lives in the `...postgres-data` volume).

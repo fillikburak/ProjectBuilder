@@ -480,3 +480,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Claude Code personal settings (shared settings in .claude/ are committed)
+.claude/settings.local.json

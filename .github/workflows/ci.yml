@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Installs the SDK pinned in global.json, the same one used locally.
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore
+
+      # Warnings fail the build here, so the "0 warnings" rule cannot drift.
+      - name: Build
+        run: dotnet build --no-restore --configuration Release -warnaserror
+
+      # Docker is available on GitHub's Ubuntu runners, so Testcontainers works as it does locally.
+      - name: Test
+        run: dotnet test --no-build --configuration Release
