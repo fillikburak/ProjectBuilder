@@ -6,4 +6,7 @@
     <Project Path="src/ProjectBuilder.ServiceDefaults/ProjectBuilder.ServiceDefaults.csproj" />
     <Project Path="src/ProjectBuilder.Web/ProjectBuilder.Web.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ProjectBuilder.Api.Tests/ProjectBuilder.Api.Tests.csproj" />
+  </Folder>
 </Solution>

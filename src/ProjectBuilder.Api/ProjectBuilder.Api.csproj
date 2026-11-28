@@ -16,4 +16,9 @@
     <ProjectReference Include="..\ProjectBuilder.Contracts\ProjectBuilder.Contracts.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Lets tests call internal code such as the seeder. -->
+    <InternalsVisibleTo Include="ProjectBuilder.Api.Tests" />
+  </ItemGroup>
+
 </Project>
