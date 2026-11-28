@@ -46,7 +46,7 @@ dotnet ef migrations script --project src/ProjectBuilder.Api       # read the SQ
 - **Persistence:** one `IEntityTypeConfiguration<T>` per entity, explicit `ToTable("plural_name")`,
   enums stored as strings.
 - **Code is English and ASCII only**, string literals included (UI text, seed data, test data).
-  No Turkish characters in `.cs`, `.razor`, `.csproj`, `.json`, `.yml` or `.css` files.
+  No Turkish characters in `.cs`, `.razor`, `.csproj`, `.json`, `.yml`, `.css` or `.md` files.
   `eng/check-ascii.sh` enforces this in CI; run it before committing.
 - **User-facing text is localized.** English is written in code (it is the default/fallback);
   Turkish lives in `.tr.resx` files under `Resources/`. Web: `IStringLocalizer<SharedResource>`.
