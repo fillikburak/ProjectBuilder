@@ -6,7 +6,7 @@
 
 ## Lead review
 <!-- Filled in by the lead before the PR is opened. Every box must be ticked or explained. -->
-- [ ] `dotnet build -warnaserror`: 0 warnings
+- [ ] `dotnet build -c Release -warnaserror`: 0 warnings
 - [ ] `dotnet test`: green, test count: <!-- n -->
 - [ ] `bash eng/check-ascii.sh`: OK
 - [ ] `code-reviewer`: <!-- verdict -->

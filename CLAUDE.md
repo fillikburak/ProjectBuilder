@@ -65,7 +65,7 @@ dotnet ef migrations script --project src/ProjectBuilder.Api       # read the SQ
 ## Rules for changes
 - New endpoint → HTTP tests for every result it can return.
 - Entity change → new migration in the same change; read its SQL first; never edit an applied migration.
-- Keep `dotnet build` at 0 warnings and `dotnet test` green. Check the test count, not just "passed".
+- Keep `dotnet build -c Release -warnaserror` (what CI runs) at 0 warnings and `dotnet test` green. Check the test count, not just "passed".
 
 ## Working with agents
 Agent definitions live in `.claude/agents/` (checked in). `.claude/settings.json` makes

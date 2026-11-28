@@ -1,6 +1,6 @@
 ---
 name: docs-writer
-description: Keeps ProjectBuilder's Markdown docs (README.md, CLAUDE.md, files under docs/) in step with the code. Finds statements that no longer match the repo (paths, commands, versions, conventions, known traps) and updates them. Use after a feature, a setup change or a newly found pitfall, or when asked to document something. Edits Markdown files only.
+description: Keeps ProjectBuilder's Markdown docs (README.md, CLAUDE.md, and docs/ if it exists) in step with the code. Finds statements that no longer match the repo (paths, commands, versions, conventions, known traps) and updates them. Use after a feature, a setup change or a newly found pitfall, or when asked to document something. Edits Markdown files only.
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: sonnet
 color: purple

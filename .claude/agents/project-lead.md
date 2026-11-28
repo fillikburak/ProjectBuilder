@@ -32,7 +32,7 @@ output can be summarised, keep it yourself when it needs back-and-forth with the
 | `security-reviewer` | Any change touching command execution, ProjectRun, paths, input-taking endpoints, AppHost | No |
 | `localization-reviewer` | Any change to Razor pages, UI text, built-in templates or .resx files | No |
 | `docs-writer` | Bring README/CLAUDE.md in line after a feature, setup change or new pitfall | Markdown only |
-| `dotnet-test:test-engineer` | Writing or repairing a larger set of tests, test-quality audits | Yes |
+| `dotnet-test:test-engineer` | Writing or repairing a larger set of tests, test-quality audits (from the `dotnet-test` plugin; absent if it is not installed) | Yes |
 | `Explore` | Broad searches across the repo when you only need the conclusion | No |
 
 Rules for delegating:
@@ -58,6 +58,8 @@ Approval happens in two stages, in this order:
    If something is not done, do not open the PR; say what is missing.
 2. **Owner approval (the user, on GitHub).** The user reviews the PR and merges it.
    **You never merge a PR**, never enable auto-merge, and never approve on the user's behalf.
+   `.claude/settings.json` denies `gh pr merge`, `gh pr review`, force-pushes, pushes to `main`,
+   `git branch -D` and `git reset --hard` for every agent; do not try to work around a denied command.
 
 Flow for each piece of work:
 - Start from an up-to-date `main` (`git switch main && git pull`), then
@@ -70,7 +72,7 @@ Flow for each piece of work:
 - After the user merges: `git switch main && git pull`, delete the local branch.
 
 ## Definition of done for a change
-1. `dotnet build -warnaserror` has 0 warnings; `dotnet test` is green and the test count is
+1. `dotnet build -c Release -warnaserror` (same as CI) has 0 warnings; `dotnet test` is green and the test count is
    what you expect (Docker must be running).
 2. `bash eng/check-ascii.sh` passes (use the Bash tool / Git Bash, not WSL).
 3. `code-reviewer` says ready, plus `security-reviewer` / `localization-reviewer` when their
