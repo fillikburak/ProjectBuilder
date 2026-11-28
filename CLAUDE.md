@@ -67,6 +67,27 @@ dotnet ef migrations script --project src/ProjectBuilder.Api       # read the SQ
 - Entity change → new migration in the same change; read its SQL first; never edit an applied migration.
 - Keep `dotnet build` at 0 warnings and `dotnet test` green. Check the test count, not just "passed".
 
+## Working with agents
+Agent definitions live in `.claude/agents/` (checked in). `.claude/settings.json` makes
+`project-lead` the main agent of every new session in this repo; the others are its helpers:
+
+| Agent | Role | Edits files? |
+|---|---|---|
+| `project-lead` | Plans with the user, implements, delegates, owns the result | Yes |
+| `code-reviewer` | Reviews a change against this file | No |
+| `security-reviewer` | Command execution, input validation, paths, localhost-only | No |
+| `localization-reviewer` | ASCII code, localized UI text, complete `.tr.resx` files | No |
+| `docs-writer` | Keeps README.md / CLAUDE.md true to the code | Markdown only |
+| `dotnet-test:test-engineer` | Larger test-writing jobs (from the `dotnet-test` plugin) | Yes |
+
+- `main` is protected: work on a branch and open a PR. The lead approves locally (the "Lead review"
+  section of `.github/pull_request_template.md`); the owner reviews and merges. Agents never merge.
+- Call one directly with `@agent-<name>` or "use the <name> agent to ...".
+- Reviewers report; the lead verifies findings and makes the fixes in the main thread.
+- Never two agents editing the same files at once.
+- Change an agent's behaviour by editing its file, not by repeating instructions in prompts.
+- Helper agents run on `sonnet`; switch one to `inherit` only if its reports are too shallow.
+
 ## Known traps in this repo
 - `dotnet new` (SDK 11) writes `net11.0` and other shared settings into new .csproj files.
   Delete them so `Directory.Build.props` applies.

@@ -64,6 +64,12 @@ remove the container afterwards. Docker must be running.
 | `GET` | `/api/templates` | All templates with their step counts |
 | `GET` | `/api/templates/{key}` | One template with its ordered steps, or 404 |
 
+## Working with Claude Code
+
+This repo is set up for [Claude Code](https://code.claude.com) with a small agent team in
+`.claude/agents/`: a `project-lead` main agent plus read-only reviewers (code, security,
+localization) and a docs writer. See "Working with agents" in `CLAUDE.md`.
+
 ## Roadmap
 
 - [x] Solution, Aspire, PostgreSQL, domain model, template browsing, tests, CI
