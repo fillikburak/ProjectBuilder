@@ -24,7 +24,7 @@ src/ProjectBuilder.Api
 src/ProjectBuilder.Web
   Components/Pages/                 Blazor pages
   Services/ProjectBuilderApiClient  Typed HttpClient for the Api ("https+http://api")
-tests/ProjectBuilder.Api.Tests      Domain/, Features/ (HTTP), Persistence/
+tests/ProjectBuilder.Api.Tests      Domain/, Features/ (HTTP), Persistence/, Localization/, Infrastructure/
 ```
 
 ## Commands
@@ -50,7 +50,7 @@ dotnet ef migrations script --project src/ProjectBuilder.Api       # read the SQ
   `eng/check-ascii.sh` enforces this in CI; run it before committing.
 - **User-facing text is localized.** English is written in code (it is the default/fallback);
   Turkish lives in `.tr.resx` files under `Resources/`. Web: `IStringLocalizer<SharedResource>`.
-  Api: built-in template texts are translated at read time from `Resources/BuiltInTemplates.tr.resx`
+  Api: built-in template texts are translated at read time from `Resources/TemplateTexts.tr.resx`
   using the request's `Accept-Language`. Tests that need non-ASCII values use `\uXXXX` escapes.
 - Async everywhere; pass the `CancellationToken` into every EF/HTTP call (in tests:
   `TestContext.Current.CancellationToken`).
@@ -63,8 +63,8 @@ dotnet ef migrations script --project src/ProjectBuilder.Api       # read the SQ
 - The app is for localhost only: no external endpoints in the AppHost, no auth bypasses.
 
 ## Rules for changes
-- New endpoint → HTTP tests for every result it can return.
-- Entity change → new migration in the same change; read its SQL first; never edit an applied migration.
+- New endpoint -> HTTP tests for every result it can return.
+- Entity change -> new migration in the same change; read its SQL first; never edit an applied migration.
 - Keep `dotnet build -c Release -warnaserror` (what CI runs) at 0 warnings and `dotnet test` green. Check the test count, not just "passed".
 
 ## Working with agents
@@ -97,7 +97,7 @@ Agent definitions live in `.claude/agents/` (checked in). `.claude/settings.json
 - `dotnet ef migrations script --no-build` right after `migrations add` shows a stale script.
 - Stopping Aspire abruptly can leave its Postgres container running; `docker rm -f` it
   (data lives in the `...postgres-data` volume).
-- Agent file-writing tools can decode a typed `Ç` into the real character `Ç`. After writing
+- Agent file-writing tools can decode a typed `\uXXXX` escape into the real character. After writing
   escapes, run `eng/check-ascii.sh`; it catches this.
 - Run `eng/check-ascii.sh` with Git Bash. In PowerShell, `bash` may resolve to WSL instead.
 - `dotnet new` templates and some editors write a UTF-8 BOM; `.editorconfig` sets `charset = utf-8`
