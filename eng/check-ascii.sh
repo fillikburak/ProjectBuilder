@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fails if any tracked code file contains a non-ASCII character.
+# Fails if any tracked code or Markdown file contains a non-ASCII character.
 # Code must be English/ASCII; user-facing text belongs in .resx resources (not checked here).
 # Usage: bash eng/check-ascii.sh        (runs in CI and locally in Git Bash)
 
@@ -8,7 +8,7 @@ cd "$(git rev-parse --show-toplevel)"
 
 mapfile -d '' files < <(git ls-files -z -- \
   '*.cs' '*.razor' '*.cshtml' '*.csproj' '*.props' '*.targets' '*.slnx' \
-  '*.json' '*.yml' '*.yaml' '*.css' '*.js' '*.ps1' '*.sh' \
+  '*.json' '*.yml' '*.yaml' '*.css' '*.js' '*.ps1' '*.sh' '*.md' \
   ':!:**/wwwroot/lib/**')
 
 if [ ${#files[@]} -eq 0 ]; then

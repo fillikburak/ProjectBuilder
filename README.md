@@ -13,9 +13,9 @@ here and committed separately, so `git log` reads like the template itself.
 ## Architecture
 
 ```
-Browser ──► Web (Blazor Server) ──HTTP──► Api (Minimal API) ──EF Core──► PostgreSQL
-                    │                          │
-                    └──── Contracts (DTOs) ────┘
+Browser --> Web (Blazor Server) --HTTP--> Api (Minimal API) --EF Core--> PostgreSQL
+                    |                          |
+                    +---- Contracts (DTOs) ----+
             Aspire AppHost starts and wires all of it together locally
 ```
 
