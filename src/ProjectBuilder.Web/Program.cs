@@ -2,6 +2,8 @@ using ProjectBuilder.Web.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.AddServiceDefaults(); // telemetry, health checks, service discovery, resilience
+
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
@@ -19,6 +21,8 @@ app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages:
 app.UseHttpsRedirection();
 
 app.UseAntiforgery();
+
+app.MapDefaultEndpoints(); // /health and /alive
 
 app.MapStaticAssets();
 app.MapRazorComponents<App>()
