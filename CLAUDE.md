@@ -67,25 +67,30 @@ dotnet ef migrations script --project src/ProjectBuilder.Api       # read the SQ
 - Entity change -> new migration in the same change; read its SQL first; never edit an applied migration.
 - Keep `dotnet build -c Release -warnaserror` (what CI runs) at 0 warnings and `dotnet test` green. Check the test count, not just "passed".
 
-## Working with agents
-Agent definitions live in `.claude/agents/` (checked in). `.claude/settings.json` makes
-`project-lead` the main agent of every new session in this repo; the others are its helpers:
+## Working with agents and skills
+Few agents, more skills: procedures and checklists are skills in `.claude/skills/`; a subagent is
+used only where fresh context or restricted tools help. Both are checked in.
+`.claude/settings.json` makes `project-lead` the main agent of every new session in this repo.
 
 | Agent | Role | Edits files? |
 |---|---|---|
 | `project-lead` | Plans with the user, implements, delegates, owns the result | Yes |
-| `code-reviewer` | Reviews a change against this file | No |
-| `security-reviewer` | Command execution, input validation, paths, localhost-only | No |
-| `localization-reviewer` | ASCII code, localized UI text, complete `.tr.resx` files | No |
-| `docs-writer` | Keeps README.md / CLAUDE.md true to the code | Markdown only |
+| `reviewer` | Read-only review of a change; preloads the three `review-*` skills, one verdict | No |
 | `dotnet-test:test-engineer` | Larger test-writing jobs (from the `dotnet-test` plugin) | Yes |
+
+| Skill | Use |
+|---|---|
+| `review-code` | Correctness and the conventions in this file |
+| `review-security` | Command execution, input validation, paths, localhost-only |
+| `review-localization` | ASCII code, localized UI text, complete `.tr.resx` files |
+| `update-docs` | Keep README.md / CLAUDE.md true to the code (Markdown edits only) |
 
 - `main` is protected: work on a branch and open a PR. The lead approves locally (the "Lead review"
   section of `.github/pull_request_template.md`); the owner reviews and merges. Agents never merge.
-- Call one directly with `@agent-<name>` or "use the <name> agent to ...".
-- Reviewers report; the lead verifies findings and makes the fixes in the main thread.
+- Call an agent with `@agent-<name>`; run a skill with `/<name>`.
+- The reviewer reports; the lead verifies findings and makes the fixes in the main thread.
 - Never two agents editing the same files at once.
-- Change an agent's behaviour by editing its file, not by repeating instructions in prompts.
+- Change behaviour by editing the agent or skill file, not by repeating instructions in prompts.
 - Helper agents run on `sonnet`; switch one to `inherit` only if its reports are too shallow.
 
 ## Known traps in this repo
@@ -100,6 +105,11 @@ Agent definitions live in `.claude/agents/` (checked in). `.claude/settings.json
 - Agent file-writing tools can decode a typed `\uXXXX` escape into the real character. After writing
   escapes, run `eng/check-ascii.sh`; it catches this.
 - Run `eng/check-ascii.sh` with Git Bash. In PowerShell, `bash` may resolve to WSL instead.
+- `eng/check-ascii.sh` checks only files git tracks; grep new untracked files yourself.
+- A new agent or skill file is not visible in the session that wrote it; test it with
+  `claude -p --agent <name>` or in a new session.
+- An agent's `skills:` list is preloaded only when it runs as a subagent. With
+  `claude --agent <name>` (main agent) it is not, so `reviewer` reads the SKILL.md files itself.
 - `dotnet new` templates and some editors write a UTF-8 BOM; `.editorconfig` sets `charset = utf-8`
   (no BOM) and the ASCII check flags any BOM that slips in.
 - Built-in template texts are synced from `BuiltInTemplates.cs` on every startup (texts only,

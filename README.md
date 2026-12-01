@@ -66,9 +66,10 @@ remove the container afterwards. Docker must be running.
 
 ## Working with Claude Code
 
-This repo is set up for [Claude Code](https://code.claude.com) with a small agent team in
-`.claude/agents/`: a `project-lead` main agent plus read-only reviewers (code, security,
-localization) and a docs writer. See "Working with agents" in `CLAUDE.md`.
+This repo is set up for [Claude Code](https://code.claude.com) with two agents in
+`.claude/agents/` (a `project-lead` main agent and a read-only `reviewer`) and skills in
+`.claude/skills/` (code, security and localization review checklists, and `update-docs`).
+See "Working with agents and skills" in `CLAUDE.md`.
 
 ## Roadmap
 
