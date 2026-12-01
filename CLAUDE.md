@@ -106,8 +106,8 @@ used only where fresh context or restricted tools help. Both are checked in.
   escapes, run `eng/check-ascii.sh`; it catches this.
 - Run `eng/check-ascii.sh` with Git Bash. In PowerShell, `bash` may resolve to WSL instead.
 - `eng/check-ascii.sh` checks only files git tracks; grep new untracked files yourself.
-- A new agent or skill file is not visible in the session that wrote it; test it with
-  `claude -p --agent <name>` or in a new session.
+- A new agent or skill file is not visible in the session that wrote it. Test an agent with
+  `claude -p --agent <name>`, a skill with `/<name>` in a new session.
 - An agent's `skills:` list is preloaded only when it runs as a subagent. With
   `claude --agent <name>` (main agent) it is not, so `reviewer` reads the SKILL.md files itself.
 - `dotnet new` templates and some editors write a UTF-8 BOM; `.editorconfig` sets `charset = utf-8`
