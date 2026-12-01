@@ -51,4 +51,49 @@
   <data name="No template named &quot;{0}&quot; was found." xml:space="preserve">
     <value>"{0}" adında bir şablon bulunamadı.</value>
   </data>
+
+  <!-- Reconnect dialog (Components/Layout/ReconnectModal.razor) -->
+  <data name="Rejoining the server..." xml:space="preserve">
+    <value>Sunucuya yeniden bağlanılıyor...</value>
+  </data>
+  <!-- Rendered as raw markup with {0} = the countdown span. Keep exactly one {0}, no other
+       placeholders, and no <, > or & characters: a mistake here breaks every page. -->
+  <data name="Rejoin failed... trying again in {0} seconds." xml:space="preserve">
+    <value>Yeniden bağlanılamadı... {0} saniye içinde tekrar denenecek.</value>
+  </data>
+  <data name="Failed to rejoin." xml:space="preserve">
+    <value>Yeniden bağlanılamadı.</value>
+  </data>
+  <data name="Please retry or reload the page." xml:space="preserve">
+    <value>Lütfen tekrar dene veya sayfayı yeniden yükle.</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Tekrar dene</value>
+  </data>
+  <data name="The session has been paused by the server." xml:space="preserve">
+    <value>Oturum sunucu tarafından duraklatıldı.</value>
+  </data>
+  <data name="Failed to resume the session." xml:space="preserve">
+    <value>Oturum sürdürülemedi.</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>Sürdür</value>
+  </data>
+
+  <!-- Error and not-found pages -->
+  <data name="Error" xml:space="preserve">
+    <value>Hata</value>
+  </data>
+  <data name="An error occurred while processing your request." xml:space="preserve">
+    <value>İsteğin işlenirken bir hata oluştu.</value>
+  </data>
+  <data name="Request ID:" xml:space="preserve">
+    <value>İstek kimliği:</value>
+  </data>
+  <data name="Not Found" xml:space="preserve">
+    <value>Bulunamadı</value>
+  </data>
+  <data name="Sorry, the content you are looking for does not exist." xml:space="preserve">
+    <value>Üzgünüz, aradığın içerik mevcut değil.</value>
+  </data>
 </root>

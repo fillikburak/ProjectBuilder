@@ -74,9 +74,9 @@ See "Working with agents and skills" in `CLAUDE.md`.
 ## Roadmap
 
 - [x] Solution, Aspire, PostgreSQL, domain model, template browsing, tests, CI
-- [ ] Hardening before runs: project-name validation must reject a trailing newline
-      (`ProjectRun.IsValidProjectName` ends with `$`), localize the remaining framework pages
-      (`ReconnectModal`, `Error`, `NotFound`)
+- [x] Hardening before runs: project-name validation rejects a trailing newline
+      (`ProjectRun.IsValidProjectName` anchors with `\A...\z`), the remaining framework pages
+      (`ReconnectModal`, `Error`, `NotFound`) are localized
 - [ ] Start a run: choose a template, project name and folder
 - [ ] Execute steps in the background and stream their output live to the UI
 - [ ] Run history, retry a failed step, cancel a run
