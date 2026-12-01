@@ -33,10 +33,28 @@ public class ProjectRunTests
     [InlineData("Shop..Api")]
     [InlineData("2Shop")]
     [InlineData("\u00C7ar\u015F\u0131")] // non-ASCII letters; escaped so the source stays ASCII
+    // In .NET, `$` also matches just before a final "\n", so these must be checked explicitly.
+    [InlineData("MyShop\n")]
+    [InlineData("Acme.Shop\n")]
+    [InlineData("MyShop\r\n")]
+    [InlineData("MyShop\r")]
+    [InlineData("\nMyShop")]
+    [InlineData("My\nShop")]
+    [InlineData("Acme.\nShop")]
+    [InlineData("MyShop\0")]
+    [InlineData("Shop\u0661")] // Arabic-Indic digit one: only ASCII digits are allowed
     public void Unsafe_project_names_are_rejected(string name)
     {
         Assert.False(ProjectRun.IsValidProjectName(name));
         Assert.Throws<ArgumentException>(() => ProjectRun.Create(TemplateWithSteps(1), name, @"C:\dev", Clock));
+    }
+
+    [Fact]
+    public void Project_name_at_the_limit_is_accepted()
+    {
+        var name = new string('A', ProjectRun.ProjectNameMaxLength);
+
+        Assert.True(ProjectRun.IsValidProjectName(name));
     }
 
     [Fact]

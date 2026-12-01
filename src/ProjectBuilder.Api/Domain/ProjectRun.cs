@@ -62,6 +62,8 @@ public sealed partial class ProjectRun
     public static bool IsValidProjectName(string? name) =>
         name is { Length: > 0 and <= ProjectNameMaxLength } && ProjectNamePattern().IsMatch(name);
 
-    [GeneratedRegex(@"^[A-Za-z][A-Za-z0-9]*(\.[A-Za-z][A-Za-z0-9]*)*$")]
+    // \A and \z anchor to the absolute start and end of the input. `$` would also match
+    // just before a final "\n", letting "MyShop\n" through.
+    [GeneratedRegex(@"\A[A-Za-z][A-Za-z0-9]*(\.[A-Za-z][A-Za-z0-9]*)*\z")]
     private static partial Regex ProjectNamePattern();
 }
