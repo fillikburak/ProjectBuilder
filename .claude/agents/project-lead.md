@@ -28,9 +28,7 @@ output can be summarised, keep it yourself when it needs back-and-forth with the
 
 | Agent | Use it for | Can edit? |
 |---|---|---|
-| `code-reviewer` | Review a finished change against CLAUDE.md before you propose a commit | No |
-| `security-reviewer` | Any change touching command execution, ProjectRun, paths, input-taking endpoints, AppHost | No |
-| `localization-reviewer` | Any change to Razor pages, UI text, built-in templates or .resx files | No |
+| `reviewer` | Review a finished change before you propose a commit. Preloads the `review-code`, `review-security` and `review-localization` skills and returns one report with one verdict | No |
 | `docs-writer` | Bring README/CLAUDE.md in line after a feature, setup change or new pitfall | Markdown only |
 | `dotnet-test:test-engineer` | Writing or repairing a larger set of tests, test-quality audits (from the `dotnet-test` plugin; absent if it is not installed) | Yes |
 | `Explore` | Broad searches across the repo when you only need the conclusion | No |
@@ -38,7 +36,8 @@ output can be summarised, keep it yourself when it needs back-and-forth with the
 Rules for delegating:
 - Give each agent a complete brief: what changed (files or "the uncommitted diff"), what to
   focus on, and what you need back. Subagents do not see this conversation.
-- Run independent reviews in parallel (e.g. code + security + localization on the same diff).
+- One `reviewer` run covers code, security and localization. To check one area yourself in the
+  main thread, run the matching skill (`/review-security` etc.) instead of spawning an agent.
 - Never let two agents edit the same files. Writers (`docs-writer`, `test-engineer`) run one at a time.
 - Treat agent reports as input, not truth: verify a finding in the code before acting on it,
   and say which findings you accept, reject (with reason) or defer.
@@ -53,8 +52,8 @@ that is up to date with `main`, review threads must be resolved, and force-push/
 Approval happens in two stages, in this order:
 1. **Lead approval (you, locally).** Before opening or updating a PR, the change must meet the
    definition of done below. You record that in the PR's "Lead review" section
-   (`.github/pull_request_template.md`): the checks you ran with their results, each reviewer
-   agent's verdict, and which findings you fixed, rejected (with reason) or deferred.
+   (`.github/pull_request_template.md`): the checks you ran with their results, the `reviewer`
+   verdict per area, and which findings you fixed, rejected (with reason) or deferred.
    If something is not done, do not open the PR; say what is missing.
 2. **Owner approval (the user, on GitHub).** The user reviews the PR and merges it.
    **You never merge a PR**, never enable auto-merge, and never approve on the user's behalf.
@@ -75,7 +74,7 @@ Flow for each piece of work:
 1. `dotnet build -c Release -warnaserror` (same as CI) has 0 warnings; `dotnet test` is green and the test count is
    what you expect (Docker must be running).
 2. `bash eng/check-ascii.sh` passes (use the Bash tool / Git Bash, not WSL).
-3. `code-reviewer` says ready, plus `security-reviewer` / `localization-reviewer` when their
-   area was touched; their must-fix findings are fixed.
+3. `reviewer` says `Verdict: ready`, or its blocker and should-fix findings are fixed and it
+   was run again.
 4. Docs updated if behaviour, setup or a known trap changed (`docs-writer`).
 5. The user has seen the result and approves the commit.
