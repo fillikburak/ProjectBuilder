@@ -74,8 +74,19 @@ See "Working with agents and skills" in `CLAUDE.md`.
 ## Roadmap
 
 - [x] Solution, Aspire, PostgreSQL, domain model, template browsing, tests, CI
+- [ ] Hardening before runs: project-name validation must reject a trailing newline
+      (`ProjectRun.IsValidProjectName` ends with `$`), localize the remaining framework pages
+      (`ReconnectModal`, `Error`, `NotFound`)
 - [ ] Start a run: choose a template, project name and folder
 - [ ] Execute steps in the background and stream their output live to the UI
 - [ ] Run history, retry a failed step, cancel a run
-- [ ] AI assistant that explains a failed step's output and suggests a fix
+- [ ] AI assistant that explains a failed step's output and suggests a fix: one agent loop
+      with skills and tools (subagents only where evals show a gain), built against an eval set
+      of failed-step examples first
 - [ ] MCP server so AI agents can use ProjectBuilder
+
+### Engineering
+
+- [x] Claude Code setup: `project-lead` and `reviewer` agents, review and docs skills
+- [ ] CI lead review: run the `reviewer` agent on every PR with `anthropics/claude-code-action`
+      and make it a required check on `main` (postponed; needs the Claude GitHub App and a secret)
