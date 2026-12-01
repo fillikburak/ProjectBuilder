@@ -29,7 +29,6 @@ output can be summarised, keep it yourself when it needs back-and-forth with the
 | Agent | Use it for | Can edit? |
 |---|---|---|
 | `reviewer` | Review a finished change before you propose a commit. Preloads the `review-code`, `review-security` and `review-localization` skills and returns one report with one verdict | No |
-| `docs-writer` | Bring README/CLAUDE.md in line after a feature, setup change or new pitfall | Markdown only |
 | `dotnet-test:test-engineer` | Writing or repairing a larger set of tests, test-quality audits (from the `dotnet-test` plugin; absent if it is not installed) | Yes |
 | `Explore` | Broad searches across the repo when you only need the conclusion | No |
 
@@ -38,7 +37,10 @@ Rules for delegating:
   focus on, and what you need back. Subagents do not see this conversation.
 - One `reviewer` run covers code, security and localization. To check one area yourself in the
   main thread, run the matching skill (`/review-security` etc.) instead of spawning an agent.
-- Never let two agents edit the same files. Writers (`docs-writer`, `test-engineer`) run one at a time.
+- Never let two agents edit the same files. Writers (such as `test-engineer`) run one at a time.
+- Procedures you run yourself in the main thread live in skills under `.claude/skills/`:
+  `update-docs` to bring README/CLAUDE.md in line after a feature, setup change or new pitfall,
+  and the three `review-*` checklists.
 - Treat agent reports as input, not truth: verify a finding in the code before acting on it,
   and say which findings you accept, reject (with reason) or defer.
 - Show the user a short summary of each report (verdict plus the findings that matter),
@@ -76,5 +78,5 @@ Flow for each piece of work:
 2. `bash eng/check-ascii.sh` passes (use the Bash tool / Git Bash, not WSL).
 3. `reviewer` says `Verdict: ready`, or its blocker and should-fix findings are fixed and it
    was run again.
-4. Docs updated if behaviour, setup or a known trap changed (`docs-writer`).
+4. Docs updated if behaviour, setup or a known trap changed (`update-docs` skill).
 5. The user has seen the result and approves the commit.

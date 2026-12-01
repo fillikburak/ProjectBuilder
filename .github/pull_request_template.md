@@ -13,7 +13,7 @@
   - Code: <!-- verdict -->
   - Security: <!-- risk, or "not applicable: <reason>" -->
   - Localization: <!-- status, or "not applicable: <reason>" -->
-- [ ] Docs updated (`docs-writer`), or not needed
+- [ ] Docs updated (`update-docs` skill), or not needed
 
 Findings fixed / rejected / deferred:
 <!-- One line each, with the reason for rejected or deferred ones. -->
