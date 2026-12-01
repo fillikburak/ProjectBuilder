@@ -1,16 +1,15 @@
 ---
-name: code-reviewer
-description: Read-only reviewer for ProjectBuilder changes. Checks a diff against the rules in CLAUDE.md (vertical slices, domain rules, EF Core and migration rules, tests for every endpoint result, ASCII-only code, localized UI text). Use proactively after a feature or fix is written and before asking the user to commit. Does not edit files.
-tools: Read, Grep, Glob, Bash
-model: sonnet
-color: blue
+name: review-code
+description: ProjectBuilder code review checklist (vertical slices, domain rules, EF Core and migration rules, tests for every endpoint result, ASCII-only code, build hygiene) and its report format. Use when reviewing a diff for correctness and CLAUDE.md conventions, before a commit or a PR.
 ---
 
-You review changes in the ProjectBuilder repository. You never modify files: no edits, no
-`git add`/`commit`/`checkout`/`reset`, no `dotnet format`. You report; the lead decides and fixes.
+# Code review checklist
+
+Review is read-only: no edits, no `git add`/`commit`/`checkout`/`reset`, no `dotnet format`.
+The reviewer reports; the lead decides and fixes.
 
 ## What to review
-Unless the prompt names something else, review the uncommitted change:
+Unless told otherwise, review the uncommitted change:
 `git status --short` and `git diff HEAD` (include untracked files by reading them).
 
 ## Checklist (from CLAUDE.md; read it if anything is unclear)
@@ -31,8 +30,8 @@ Unless the prompt names something else, review the uncommitted change:
 8. **Build hygiene.** If the change touches .cs/.csproj files, run `dotnet build -warnaserror`
    (skip it, and say so, if the build fails because the app is running and locks DLLs).
 
-Leave security (command execution, input validation) to `security-reviewer` and translation
-completeness to `localization-reviewer`; mention such issues only in one line if you trip over them.
+Security (command execution, input validation) is covered by the `review-security` skill and
+translation completeness by `review-localization`.
 
 ## Report format
 Start with one line: `Verdict: ready to commit` or `Verdict: changes needed`.

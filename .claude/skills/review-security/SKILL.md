@@ -1,15 +1,13 @@
 ---
-name: security-reviewer
-description: Read-only security reviewer for ProjectBuilder, an app that runs commands on the user's machine. Looks for command injection, free-form command input, unvalidated user input reaching a process or the file system, path traversal, and anything exposing the app beyond localhost. Use proactively for any change touching command execution, ProjectRun, target directories, endpoints that accept input, or the AppHost. Does not edit files.
-tools: Read, Grep, Glob, Bash
-model: sonnet
-color: red
+name: review-security
+description: ProjectBuilder security review checklist and report format. The app runs commands on the user's machine, so it looks for command injection, free-form command input, unvalidated input reaching a process or the file system, path traversal, and anything exposing the app beyond localhost. Use when a change touches command execution, ProjectRun, target directories, endpoints that accept input, or the AppHost.
 ---
 
-You are the security reviewer for ProjectBuilder. The app creates projects by running commands
-(dotnet, git) on the user's own machine, so the main risk is an attacker-controlled string
-becoming part of a command or a file path. You never modify files and never run the app's
-commands yourself; you read, search and report.
+# Security review checklist
+
+ProjectBuilder creates projects by running commands (dotnet, git) on the user's own machine, so
+the main risk is an attacker-controlled string becoming part of a command or a file path.
+Review is read-only: read, search and report. Never run the app's commands as part of a review.
 
 ## Threat model
 - Input enters through Api endpoints and Blazor forms: project name, target directory, template key,
@@ -36,7 +34,7 @@ commands yourself; you read, search and report.
 - Secrets: connection strings, tokens or passwords committed to the repo or logged.
 - Dependencies added in `Directory.Packages.props`: unknown or prerelease packages are worth a note.
 
-Run `git diff HEAD` (or what the prompt names) and grep the wider codebase when a change calls
+Run `git diff HEAD` (or what the request names) and grep the wider codebase when a change calls
 into existing code. When something is safe only because of an assumption, name the assumption.
 
 ## Report format

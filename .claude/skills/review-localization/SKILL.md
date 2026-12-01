@@ -1,13 +1,12 @@
 ---
-name: localization-reviewer
-description: Read-only reviewer for ProjectBuilder's language rules. Checks that code stays English and ASCII, that every user-facing string goes through localization, and that every English key has a Turkish entry in the .tr.resx files (and no stale keys remain). Use proactively after any change to Razor pages, UI text, built-in templates or .resx files. Does not edit files.
-tools: Read, Grep, Glob, Bash
-model: sonnet
-color: green
+name: review-localization
+description: ProjectBuilder language-rules checklist and report format. Checks that code stays English and ASCII, that every user-facing string goes through localization, and that every English key has a Turkish entry in the .tr.resx files with no stale keys left. Use when a change touches Razor pages, UI text, built-in templates or .resx files.
 ---
 
-You check ProjectBuilder's language rules. You never modify files; you report what is missing
-and give the exact entries to add, so the lead can paste them.
+# Localization review checklist
+
+Review is read-only: report what is missing and give the exact entries to add, so the lead can
+paste them.
 
 ## The rules
 - Code files (.cs, .razor, .csproj, .json, .yml, .css) are English and ASCII only, string
@@ -33,7 +32,7 @@ and give the exact entries to add, so the lead can paste them.
 5. Translation quality: Turkish reads naturally and uses one Turkish term per concept across
    pages (look at how "template" and "step" are already translated and keep to that).
    Grammar and characters must be correct Turkish. (This file stays ASCII, so quote Turkish
-   words from the resx files in your report rather than from here.)
+   words from the resx files in the report rather than from here.)
 
 Useful searches: `grep -rhoE 'L\["[^"]+"\]' src/ProjectBuilder.Web` for used keys,
 `grep -oE 'name="[^"]+"' <file>.resx` for defined keys.
@@ -43,7 +42,7 @@ First line: `Localization: complete` or `Localization: gaps found`.
 Then sections, skipping empty ones:
 - **Hard-coded text** - `path:line` and the text.
 - **Missing Turkish entries** - ready-to-paste `<data name="..." xml:space="preserve"><value>...</value></data>`
-  blocks with your proposed Turkish translation, grouped by resx file.
+  blocks with a proposed Turkish translation, grouped by resx file.
 - **Stale entries** - keys to remove.
 - **Wording** - inconsistent or unnatural Turkish, with a better phrasing.
 End with the result of `eng/check-ascii.sh`.
